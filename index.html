@@ -1,0 +1,2303 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hội đồng nhân dân Phường 1 Bảo Lộc</title>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+<style>
+:root {
+    --navy: #123b63;
+    --blue: #2563eb;
+    --green: #059669;
+    --orange: #d97706;
+    --purple: #7c3aed;
+    --red: #dc2626;
+    --gold: #efc975;
+    --bg: #f3f6fb;
+    --line: #e2e8f0;
+    --text: #26364a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+header {
+    background: linear-gradient(115deg,#102b4c,#174b79,#22679b);
+    color: white;
+    border-bottom: 4px solid var(--gold);
+    padding: 25px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: clamp(17px,2.5vw,26px);
+    margin: 0;
+}
+
+header p { margin: 5px 0; color: #dbeafe; }
+
+nav {
+    background: white;
+    padding: 10px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+}
+
+button,input,select,textarea { font: inherit; }
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: 600;
+}
+
+nav button {
+    background: transparent;
+    color: var(--navy);
+}
+
+nav button:hover { background: #eaf2ff; }
+
+.btn { background: var(--blue); color: white; }
+.green { background: var(--green); color: white; }
+.purple { background: var(--purple); color: white; }
+.light { background: #eaf1f8; color: var(--navy); }
+.red { background: var(--red); color: white; }
+
+main {
+    max-width: 1500px;
+    margin: auto;
+    padding: 25px;
+    min-height: 75vh;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+.hidden { display: none !important; }
+
+.hero {
+    padding: 30px;
+    background: linear-gradient(110deg,#fff,#eaf3ff);
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    color: var(--navy);
+    font-size: 30px;
+    margin: 0 0 12px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px #123b6309;
+}
+
+.panel h3 {
+    margin: 0 0 16px;
+    color: var(--navy);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: white;
+    border-radius: 13px;
+    padding: 20px;
+    border-top: 5px solid var(--blue);
+    box-shadow: 0 5px 20px #123b6310;
+}
+
+.stat strong {
+    display: block;
+    font-size: 32px;
+    margin: 5px 0;
+}
+
+.stat small { color: #64748b; }
+
+.grid2 {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+}
+
+.full { grid-column: 1/-1; }
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input,select,textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+}
+
+input[type=checkbox] { width: auto; }
+textarea { min-height: 140px; resize: vertical; }
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.notice {
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 13px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.warning { background: #fffbeb; color: #92400e; }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th {
+    background: #eaf1f8;
+    color: var(--navy);
+    text-align: left;
+}
+
+th,td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+tr:hover td { background: #f8fbff; }
+
+.badge {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 10px;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-size: 12px;
+}
+
+.chart-box {
+    position: relative;
+    height: 320px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+dialog {
+    width: min(850px,95%);
+    max-height: 90vh;
+    overflow: auto;
+    border: none;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+dialog::backdrop { background: #0f172a99; }
+
+.detail {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+@media(max-width: 900px) {
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .grid2,.form-grid { grid-template-columns: 1fr; }
+    .filters { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width: 500px) {
+    main { padding: 12px; }
+    .hero,.panel { padding: 16px; }
+    .filters { grid-template-columns: 1fr; }
+    .stat strong { font-size: 26px; }
+}
+
+@media print {
+    nav,header button,.actions,footer { display: none; }
+    .panel { break-inside: avoid; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>HỘI ĐỒNG NHÂN DÂN<br>PHƯỜNG 1 BẢO LỘC</h1>
+        <p>Hệ thống tiếp nhận, theo dõi và giám sát kiến nghị cử tri</p>
+    </div>
+    <button class="light" id="accountButton" onclick="accountAction()">
+        Đăng nhập
+    </button>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">Trang chủ</button>
+    <button onclick="showPage('submit')">Gửi kiến nghị cử tri</button>
+    <button onclick="showPage('lookup')">Tra cứu kiến nghị</button>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('guide')">Hướng dẫn</button>
+    <button id="adminNav" class="hidden" onclick="showPage('admin')">
+        Quản trị hệ thống
+    </button>
+</nav>
+
+<main>
+
+<div id="systemNotice"></div>
+
+<!-- TRANG CHỦ -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <h2>Lắng nghe cử tri – Đồng hành cùng Nhân dân</h2>
+        <p>
+            Tăng cường mối liên hệ giữa Hội đồng nhân dân với cử tri;
+            nâng cao hiệu quả tiếp nhận, theo dõi, giám sát việc
+            giải quyết và trả lời kiến nghị của Nhân dân.
+        </p>
+
+        <div class="actions">
+            <button class="green" onclick="showPage('submit')">
+                Gửi kiến nghị
+            </button>
+            <button class="btn" onclick="showPage('lookup')">
+                Tra cứu kết quả
+            </button>
+            <button class="purple" onclick="showPage('dashboard')">
+                Xem Dashboard
+            </button>
+        </div>
+    </div>
+
+    <div id="homeStats" class="stats"></div>
+
+    <div class="panel">
+        <h3>Kiến nghị cử tri được công khai</h3>
+        <div id="recentTable"></div>
+    </div>
+
+</section>
+
+<!-- GỬI KIẾN NGHỊ -->
+
+<section id="submit" class="page">
+
+    <div class="hero">
+        <h2>Gửi kiến nghị cử tri</h2>
+        <p>Tiếp nhận phản ánh, kiến nghị và đề xuất của Nhân dân.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="notice warning">
+            Phiên bản thử nghiệm: kiến nghị được lưu trên trình duyệt
+            hiện tại, chưa được chuyển đến máy chủ hoặc hộp thư công vụ.
+            Không nhập dữ liệu cá nhân thật khi thử nghiệm.
+        </div>
+
+        <form id="petitionForm" onsubmit="submitPetition(event)">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Họ và tên *</label>
+                    <input id="citizenName" required maxlength="150">
+                </div>
+
+                <div>
+                    <label>Số điện thoại *</label>
+                    <input id="citizenPhone" type="tel" required maxlength="20">
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input id="citizenEmail" type="email">
+                </div>
+
+                <div>
+                    <label>Tổ dân phố</label>
+                    <select id="citizenArea"></select>
+                </div>
+
+                <div class="full">
+                    <label>Địa chỉ liên hệ</label>
+                    <input id="citizenAddress">
+                </div>
+
+                <div>
+                    <label>Lĩnh vực kiến nghị *</label>
+                    <select id="citizenField" required></select>
+                </div>
+
+                <div>
+                    <label>Tiêu đề kiến nghị *</label>
+                    <input id="petitionTitle" required maxlength="300">
+                </div>
+
+                <div class="full">
+                    <label>Nội dung kiến nghị *</label>
+                    <textarea id="petitionContent" required maxlength="20000"></textarea>
+                </div>
+
+                <div class="full">
+                    <label>
+                        <input type="checkbox" required>
+                        Tôi đồng ý cung cấp thông tin để phục vụ
+                        việc tiếp nhận và xử lý kiến nghị.
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <button class="green" type="submit">
+                    Lưu kiến nghị thử nghiệm
+                </button>
+                <button class="light" type="reset">Nhập lại</button>
+            </div>
+
+        </form>
+
+        <div id="submitMessage"></div>
+
+    </div>
+
+</section>
+
+<!-- TRA CỨU -->
+
+<section id="lookup" class="page">
+
+    <div class="hero">
+        <h2>Tra cứu kiến nghị cử tri</h2>
+        <p>Tra cứu nội dung và kết quả giải quyết đã được duyệt công khai.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="filters">
+            <input id="keyword" placeholder="Mã kiến nghị hoặc từ khóa"
+                   oninput="renderLookup()">
+            <select id="fieldFilter" onchange="renderLookup()"></select>
+            <select id="areaFilter" onchange="renderLookup()"></select>
+            <select id="statusFilter" onchange="renderLookup()"></select>
+            <select id="yearFilter" onchange="renderLookup()"></select>
+            <select id="meetingFilter" onchange="renderLookup()"></select>
+            <select id="agencyFilter" onchange="renderLookup()"></select>
+            <button class="light" onclick="clearFilters()">Xóa bộ lọc</button>
+        </div>
+
+        <p id="resultCount"></p>
+        <div id="lookupTable"></div>
+
+    </div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page">
+
+    <div class="hero">
+        <h2>Dashboard kiến nghị cử tri</h2>
+        <p id="dashboardScope"></p>
+        <div class="actions">
+            <button class="light" onclick="window.print()">In báo cáo</button>
+            <button class="purple admin-only hidden"
+                    onclick="exportSummary()">Xuất Excel tổng hợp</button>
+        </div>
+    </div>
+
+    <div id="dashboardStats" class="stats"></div>
+
+    <div id="dashboardCharts" class="grid2"></div>
+
+    <div class="panel">
+        <h3>Tổng hợp theo lĩnh vực</h3>
+        <div id="fieldSummary"></div>
+    </div>
+
+    <div class="panel">
+        <h3>Tổng hợp theo đơn vị tham mưu giải quyết</h3>
+        <div id="agencySummary"></div>
+    </div>
+
+    <div class="panel">
+        <h3>Tổng hợp theo đợt tiếp xúc cử tri</h3>
+        <div id="meetingSummary"></div>
+    </div>
+
+    <div class="panel">
+        <h3>Tổng hợp theo địa bàn, tổ dân phố</h3>
+        <div id="areaSummary"></div>
+    </div>
+
+</section>
+
+<!-- HƯỚNG DẪN -->
+
+<section id="guide" class="page">
+
+    <div class="panel">
+        <h3>Hướng dẫn đối với cử tri</h3>
+        <p>Tra cứu các kiến nghị đã được duyệt công khai.</p>
+        <p>Chọn lĩnh vực, địa bàn hoặc nhập từ khóa để tìm kiếm.</p>
+        <p>Chức năng gửi kiến nghị hiện chỉ dùng thử trên thiết bị này.</p>
+    </div>
+
+    <div class="panel">
+        <h3>Hướng dẫn đối với quản trị viên</h3>
+        <p>Đăng nhập bằng tài khoản quản trị thử nghiệm.</p>
+        <p>Tải sổ Excel liên thông để cập nhật dữ liệu.</p>
+        <p>Sheet 01: Tiếp nhận kiến nghị.</p>
+        <p>Sheet 03: Chuyển xử lý và đơn vị tham mưu.</p>
+        <p>Sheet 04: Theo dõi tiến độ.</p>
+        <p>Sheet 05: Kiểm tra kết quả.</p>
+        <p>Sheet 09: Dữ liệu được phép công khai.</p>
+        <p>Xuất Excel kiến nghị mới để rà soát và nhập vào sổ quản lý.</p>
+    </div>
+
+</section>
+
+<!-- QUẢN TRỊ -->
+
+<section id="admin" class="page">
+
+    <div class="hero">
+        <h2>Quản trị hệ thống</h2>
+        <p>Quản lý dữ liệu, tiếp nhận, phân loại và tổng hợp kiến nghị.</p>
+    </div>
+
+    <div class="notice warning">
+        Chế độ thử nghiệm cục bộ. Quyền admin trong HTML không phải
+        cơ chế bảo mật máy chủ. Không sử dụng dữ liệu công vụ thật
+        trên website công cộng khi chưa triển khai hệ thống xác thực.
+    </div>
+
+    <div id="adminStats" class="stats"></div>
+
+    <div class="panel">
+
+        <h3>1. Cập nhật dữ liệu từ sổ Excel</h3>
+
+        <input type="file" id="excelFile" accept=".xlsx,.xls">
+
+        <div class="actions">
+            <button class="green" onclick="importWorkbook()">
+                Đọc và cập nhật dữ liệu Excel
+            </button>
+            <button class="light" onclick="downloadTemplate()">
+                Tải mẫu Excel tiếp nhận
+            </button>
+        </div>
+
+        <div id="excelMessage"></div>
+
+    </div>
+
+    <div class="panel">
+
+        <h3>2. Hộp thư kiến nghị trực tuyến</h3>
+
+        <div class="actions">
+            <button class="green" onclick="exportInbox()">
+                Xuất Excel kiến nghị trực tuyến
+            </button>
+        </div>
+
+        <div id="inboxTable"></div>
+
+    </div>
+
+    <div class="panel">
+
+        <h3>3. Báo cáo và xuất dữ liệu</h3>
+
+        <div class="actions">
+            <button class="btn" onclick="exportSummary()">
+                Xuất Excel tổng hợp
+            </button>
+
+            <button class="green" onclick="exportPublic()">
+                Xuất dữ liệu công khai
+            </button>
+
+            <button class="purple" onclick="showPage('dashboard')">
+                Dashboard quản trị
+            </button>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h3>4. Quản lý dữ liệu công khai</h3>
+        <div id="adminPublicTable"></div>
+    </div>
+
+    <button class="red" onclick="logout()">Đăng xuất</button>
+
+</section>
+
+</main>
+
+<footer>
+    <strong>HỘI ĐỒNG NHÂN DÂN PHƯỜNG 1 BẢO LỘC</strong>
+    <p>Hệ thống tiếp nhận, theo dõi và giám sát kiến nghị cử tri</p>
+    <p>Đoàn kết – Kỷ cương – Dân chủ – Sáng tạo – Phát triển</p>
+</footer>
+
+<!-- ĐĂNG NHẬP -->
+
+<dialog id="loginDialog">
+    <h2>Đăng nhập quản trị</h2>
+
+    <form onsubmit="login(event)">
+        <label>Tên đăng nhập</label>
+        <input id="username" required autocomplete="username">
+
+        <label style="margin-top:12px">Mật khẩu</label>
+        <input id="password" type="password" required
+               autocomplete="current-password">
+
+        <div class="actions">
+            <button class="btn" type="submit">Đăng nhập</button>
+            <button class="light" type="button"
+                    onclick="document.getElementById('loginDialog').close()">
+                Đóng
+            </button>
+        </div>
+
+        <div id="loginMessage"></div>
+    </form>
+</dialog>
+
+<!-- CHI TIẾT -->
+
+<dialog id="detailDialog">
+    <h2>Chi tiết kiến nghị</h2>
+    <div id="detailContent"></div>
+    <button class="light"
+            onclick="document.getElementById('detailDialog').close()">
+        Đóng
+    </button>
+</dialog>
+
+<!-- XỬ LÝ KIẾN NGHỊ TRỰC TUYẾN -->
+
+<dialog id="processDialog">
+
+    <h2>Phân loại và xử lý kiến nghị</h2>
+
+    <form onsubmit="saveProcess(event)">
+
+        <input id="processCode" type="hidden">
+
+        <div id="privateDetail"></div>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Lĩnh vực</label>
+                <input id="processField">
+            </div>
+
+            <div>
+                <label>Đơn vị tham mưu giải quyết</label>
+                <input id="processAgency" list="agencyOptions">
+                <datalist id="agencyOptions"></datalist>
+            </div>
+
+            <div class="full">
+                <label>Mức độ kết quả</label>
+                <select id="processStatus"></select>
+            </div>
+
+            <div class="full">
+                <label>Nội dung kiến nghị đã biên tập để công khai</label>
+                <textarea id="processContent"></textarea>
+            </div>
+
+            <div class="full">
+                <label>Nội dung phản hồi đã biên tập</label>
+                <textarea id="processAnswer"></textarea>
+            </div>
+
+            <div>
+                <label>Số hiệu văn bản trả lời</label>
+                <input id="processDocument">
+            </div>
+
+            <div>
+                <label>Ngày phản hồi</label>
+                <input id="processDate" type="date">
+            </div>
+
+            <div>
+                <label>Tiếp tục theo dõi</label>
+                <select id="processFollow">
+                    <option>Có</option>
+                    <option>Không</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Duyệt công khai</label>
+                <select id="processPublic">
+                    <option>Không</option>
+                    <option>Có</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button class="green" type="submit">Lưu kết quả</button>
+            <button class="light" type="button"
+                    onclick="document.getElementById('processDialog').close()">
+                Đóng
+            </button>
+        </div>
+
+        <div id="processMessage"></div>
+
+    </form>
+
+</dialog>
+
+<script>
+"use strict";
+
+/* =====================================================
+   01. CẤU HÌNH HỆ THỐNG
+===================================================== */
+
+const CONFIG = {
+    agency: "Hội đồng nhân dân Phường 1 Bảo Lộc",
+    username: "admin",
+    password: "admin",
+    version: "2026.12"
+};
+
+const KEYS = {
+    internal: "HDND_INTERNAL_2026_V9",
+    public: "HDND_PUBLIC_2026_V9",
+    inbox: "HDND_INBOX_2026_V9"
+};
+
+const $ = id => document.getElementById(id);
+
+let admin = false;
+let internalRecords = [];
+let publicRecords = [];
+let inbox = [];
+let charts = [];
+
+/* =====================================================
+   02. DANH MỤC
+===================================================== */
+
+const STATUS_LIST = [
+    "Chưa có phản hồi",
+    "Đã tiếp nhận",
+    "Đang thực hiện",
+    "Đã thực hiện xong",
+    "Đã giải quyết dứt điểm",
+    "Đã giải trình, hướng dẫn",
+    "Đã trả lời trực tiếp",
+    "Đã trả lời trực tiếp thỏa đáng",
+    "Chuyển cơ quan có thẩm quyền",
+    "Chờ bố trí nguồn lực",
+    "Chờ hướng dẫn của cấp trên",
+    "Chưa đủ cơ sở giải quyết",
+    "Không có cơ sở giải quyết",
+    "Đã giải quyết một phần",
+    "Không thuộc đối tượng kiến nghị"
+];
+
+const DEFAULT_FIELDS = [
+    "Đất đai",
+    "Bồi thường, giải phóng mặt bằng",
+    "Giao thông",
+    "Xây dựng, trật tự đô thị",
+    "Tài nguyên, môi trường",
+    "Văn hóa, xã hội",
+    "Giáo dục",
+    "Y tế",
+    "An ninh, trật tự",
+    "Cải cách hành chính",
+    "Chính sách, an sinh xã hội",
+    "Khác"
+];
+
+const DEFAULT_AGENCIES = [
+    "Phòng Kinh tế, Hạ tầng và Đô thị",
+    "Phòng Văn hóa - Xã hội",
+    "Văn phòng HĐND và UBND",
+    "Công an phường",
+    "Ban Chỉ huy Quân sự phường",
+    "Chưa phân công"
+];
+
+const COLORS = [
+    "#2563eb","#059669","#d97706","#7c3aed",
+    "#0891b2","#dc2626","#db2777","#64748b",
+    "#65a30d","#ea580c","#4338ca","#0f766e"
+];
+
+/* =====================================================
+   03. HÀM TIỆN ÍCH
+===================================================== */
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g,c=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]);
+}
+
+function normalize(value) {
+    return String(value ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .replace(/đ/gi,"d")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g," ")
+        .replace(/\s+/g," ")
+        .trim();
+}
+
+function clean(value) {
+    if(value === null || value === undefined || value === 0) return "";
+    const s = String(value).trim();
+    return ["#N/A","#REF!","#VALUE!","#NAME?","#DIV/0!"]
+        .includes(s) ? "" : s;
+}
+
+function value(id) {
+    return $(id).value.trim();
+}
+
+function load(key) {
+    try {
+        const result = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(result) ? result : [];
+    } catch {
+        return [];
+    }
+}
+
+function save(key,data) {
+    localStorage.setItem(key,JSON.stringify(data));
+}
+
+function unique(values) {
+    return [...new Set(values.filter(Boolean))];
+}
+
+function dateText(v) {
+    if(!v) return "";
+
+    if(typeof v === "number" && window.XLSX) {
+        const d = XLSX.SSF.parse_date_code(v);
+        if(d) return [
+            String(d.d).padStart(2,"0"),
+            String(d.m).padStart(2,"0"),
+            d.y
+        ].join("/");
+    }
+
+    if(v instanceof Date && !isNaN(v)) {
+        return v.toLocaleDateString("vi-VN");
+    }
+
+    const s = String(v).trim();
+
+    if(/^\d{4}-\d{2}-\d{2}/.test(s)) {
+        return s.slice(0,10).split("-").reverse().join("/");
+    }
+
+    return s;
+}
+
+function dateISO(v) {
+    const s = dateText(v);
+    const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+
+    return m
+        ? `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`
+        : "";
+}
+
+function notify(id,text) {
+    $(id).innerHTML = `<div class="notice">${esc(text)}</div>`;
+}
+
+function requireAdmin() {
+    if(admin) return true;
+    $("loginDialog").showModal();
+    return false;
+}
+
+function percent(a,b) {
+    return b ? (a/b*100).toFixed(1).replace(".",",")+"%" : "0%";
+}
+
+function table(headers,rows) {
+    if(!rows.length) {
+        return '<div class="notice">Chưa có dữ liệu.</div>';
+    }
+
+    return `<div class="table-wrap"><table>
+        <thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table></div>`;
+}
+
+function options(id,items,placeholder) {
+    const old = $(id).value;
+
+    $(id).innerHTML =
+        (placeholder !== undefined
+            ? `<option value="">${esc(placeholder)}</option>`
+            : "") +
+        unique(items).map(x=>
+            `<option value="${esc(x)}">${esc(x)}</option>`
+        ).join("");
+
+    if([...$(id).options].some(o=>o.value===old)) {
+        $(id).value = old;
+    }
+}
+
+/* =====================================================
+   04. ĐĂNG NHẬP VÀ ĐIỀU HƯỚNG
+===================================================== */
+
+function accountAction() {
+    if(admin) {
+        showPage("admin");
+    } else {
+        $("loginDialog").showModal();
+    }
+}
+
+function login(event) {
+    event.preventDefault();
+
+    if(value("username")===CONFIG.username &&
+       $("password").value===CONFIG.password) {
+
+        admin = true;
+        internalRecords = load(KEYS.internal);
+        inbox = load(KEYS.inbox);
+
+        $("password").value = "";
+        $("loginDialog").close();
+
+        updateAccount();
+        showPage("admin");
+
+    } else {
+        notify("loginMessage","Sai tên đăng nhập hoặc mật khẩu.");
+    }
+}
+
+function logout() {
+    admin = false;
+    internalRecords = [];
+    inbox = [];
+
+    $("inboxTable").innerHTML = "";
+    $("privateDetail").innerHTML = "";
+    $("adminPublicTable").innerHTML = "";
+    $("adminStats").innerHTML = "";
+
+    if($("processDialog").open) $("processDialog").close();
+    if($("detailDialog").open) $("detailDialog").close();
+
+    updateAccount();
+    showPage("home");
+}
+
+function updateAccount() {
+    $("accountButton").textContent = admin
+        ? "Quản trị viên"
+        : "Đăng nhập";
+
+    $("adminNav").classList.toggle("hidden",!admin);
+
+    document.querySelectorAll(".admin-only").forEach(el=>{
+        el.classList.toggle("hidden",!admin);
+    });
+}
+
+function showPage(page) {
+    if(page==="admin" && !requireAdmin()) return;
+
+    document.querySelectorAll(".page").forEach(el=>{
+        el.classList.remove("active");
+    });
+
+    $(page).classList.add("active");
+
+    if(page==="home") renderHome();
+    if(page==="lookup") renderLookup();
+    if(page==="dashboard") renderDashboard();
+    if(page==="admin") renderAdmin();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* =====================================================
+   05. ĐỌC DỮ LIỆU EXCEL LIÊN THÔNG
+===================================================== */
+
+function sheetRows(workbook,name,headerRow) {
+    const sheet = workbook.Sheets[name];
+
+    if(!sheet) return [];
+
+    return XLSX.utils.sheet_to_json(sheet,{
+        header:1,
+        defval:"",
+        raw:true,
+        range:headerRow
+    });
+}
+
+function mapByCode(rows) {
+    const map = new Map();
+
+    rows.forEach(r=>{
+        const code = clean(r[0]);
+        if(code) map.set(code,r);
+    });
+
+    return map;
+}
+
+function excluded(record) {
+    return normalize(record.status)==="khong thuoc doi tuong kien nghi";
+}
+
+function hasReply(record) {
+    if(excluded(record)) return false;
+
+    if(typeof record.responded==="boolean") {
+        return record.responded;
+    }
+
+    return Boolean(record.date || record.answer || record.document);
+}
+
+function completed(record) {
+    if(excluded(record)) return false;
+
+    if(record.follow==="Không") return true;
+    if(record.follow==="Có") return false;
+
+    return [
+        "da thuc hien xong",
+        "da giai quyet dut diem",
+        "da giai trinh huong dan",
+        "khong co co so giai quyet",
+        "da tra loi truc tiep thoa dang"
+    ].includes(normalize(record.status));
+}
+
+async function importWorkbook() {
+
+    if(!requireAdmin()) return;
+
+    if(!window.XLSX) {
+        notify("excelMessage","Không tải được thư viện Excel. Kiểm tra Internet.");
+        return;
+    }
+
+    const file = $("excelFile").files[0];
+
+    if(!file) {
+        notify("excelMessage","Vui lòng chọn file Excel.");
+        return;
+    }
+
+    try {
+
+        const wb = XLSX.read(await file.arrayBuffer(),{
+            type:"array",
+            cellDates:false
+        });
+
+        const required = [
+            "01_TIEP_NHAN",
+            "03_CHUYEN_XU_LY",
+            "04_THEO_DOI",
+            "05_KIEM_TRA_KQ",
+            "09_DU_LIEU_WEB"
+        ];
+
+        const missing = required.filter(n=>!wb.Sheets[n]);
+
+        if(missing.length) {
+            throw new Error("Thiếu sheet: "+missing.join(", "));
+        }
+
+        // Sheet 01–05: tiêu đề ở dòng 4, dữ liệu từ dòng 5.
+        const s01 = sheetRows(wb,"01_TIEP_NHAN",4);
+        const s03 = mapByCode(sheetRows(wb,"03_CHUYEN_XU_LY",4));
+        const s04 = mapByCode(sheetRows(wb,"04_THEO_DOI",4));
+        const s05 = mapByCode(sheetRows(wb,"05_KIEM_TRA_KQ",4));
+
+        // Sheet 09: tiêu đề ở dòng 1, dữ liệu từ dòng 2.
+        const s09 = sheetRows(wb,"09_DU_LIEU_WEB",1);
+
+        const imported = [];
+
+        s01.forEach(r=>{
+
+            const code = clean(r[0]);
+            if(!code) return;
+
+            const a = s03.get(code) || [];
+            const b = s04.get(code) || [];
+            const c = s05.get(code) || [];
+
+            const received = dateText(r[1]);
+            const replyDate = dateText(c[1] || b[5]);
+
+            imported.push({
+
+                code:code,
+                received:received,
+                year:received.slice(-4),
+                source:clean(r[2]),
+                meeting:clean(r[3]),
+                area:clean(r[6]),
+                field:clean(r[8]),
+                title:clean(r[8]) || "Kiến nghị cử tri",
+                content:clean(r[9]),
+
+                // Sheet 03 cột F: đơn vị tham mưu.
+                agency:clean(a[5]) || "Chưa phân công",
+
+                lead:clean(a[4]),
+                transferred:dateText(a[1]),
+                deadline:dateText(b[14] || b[4]),
+
+                answer:clean(c[3] || b[9]),
+                status:clean(c[5] || b[10]) || "Chưa có phản hồi",
+                document:clean(c[2] || b[11]),
+                date:replyDate,
+
+                review:clean(c[4]),
+                follow:clean(c[7]),
+                progress:clean(b[6]),
+                warning:clean(b[8]),
+
+                responded:Boolean(replyDate),
+                origin:"Excel"
+            });
+
+        });
+
+        const internalMap = new Map(
+            imported.map(r=>[r.code,r])
+        );
+
+        const published = [];
+
+        s09.forEach(r=>{
+
+            const code = clean(r[0]);
+            if(!code) return;
+
+            const base = internalMap.get(code);
+
+            if(!base || excluded(base)) return;
+
+            // Chỉ lấy nội dung đã được xuất công khai từ sheet 09.
+            // Không lấy nội dung thô hoặc thông tin cá nhân từ sheet 01.
+            published.push({
+
+                code:code,
+                year:clean(r[1]),
+                meeting:clean(r[2]),
+                title:clean(r[3]),
+                area:clean(r[4]),
+                field:clean(r[5]),
+                content:clean(r[6]),
+
+                agency:base.agency,
+
+                answer:clean(r[8]),
+                status:clean(r[9]) || "Chưa có phản hồi",
+                document:clean(r[10]),
+                date:dateText(r[11]),
+
+                follow:base.follow,
+                responded:base.responded,
+                origin:"Excel"
+
+            });
+
+        });
+
+        if(!imported.length) {
+            throw new Error("Không tìm thấy mã kiến nghị tại sheet 01.");
+        }
+
+        if(!published.length) {
+            if(!confirm("Sheet 09 không có dữ liệu công khai. Tiếp tục thay thế danh sách cũ?")) {
+                return;
+            }
+        }
+
+        if(!confirm(
+            `Nhận diện ${internalMap.size} mã quản lý và ${published.length} dòng công khai. Xác nhận cập nhật?`
+        )) return;
+
+        internalRecords = [...internalMap.values()];
+
+        publicRecords = [
+            ...new Map(published.map(r=>[r.code,r])).values()
+        ];
+
+        save(KEYS.internal,internalRecords);
+        save(KEYS.public,publicRecords);
+
+        notify(
+            "excelMessage",
+            `Đã cập nhật ${internalRecords.length} mã quản lý; `+
+            `${publicRecords.length} kiến nghị công khai.`
+        );
+
+        refreshAll();
+
+    } catch(error) {
+        notify("excelMessage","Lỗi đọc Excel: "+error.message);
+    }
+
+}
+
+/* =====================================================
+   06. TIẾP NHẬN KIẾN NGHỊ TRỰC TUYẾN
+===================================================== */
+
+function submitPetition(event) {
+
+    event.preventDefault();
+
+    const random = Array.from(
+        crypto.getRandomValues(new Uint8Array(8)),
+        n=>n.toString(16).padStart(2,"0")
+    ).join("").toUpperCase();
+
+    const code = "WEB-"+new Date().getFullYear()+"-"+random;
+
+    const record = {
+
+        code:code,
+        received:new Date().toLocaleDateString("vi-VN"),
+        year:String(new Date().getFullYear()),
+
+        name:value("citizenName"),
+        phone:value("citizenPhone"),
+        email:value("citizenEmail"),
+        address:value("citizenAddress"),
+
+        area:value("citizenArea"),
+        field:value("citizenField"),
+        title:value("petitionTitle"),
+        content:value("petitionContent"),
+
+        source:"Website",
+        meeting:"Tiếp nhận trực tuyến",
+        agency:"Chưa phân công",
+
+        status:"Đã tiếp nhận",
+        answer:"",
+        document:"",
+        date:"",
+        follow:"Có",
+        responded:false,
+        approved:false,
+        origin:"Website"
+    };
+
+    try {
+
+        const stored = load(KEYS.inbox);
+        stored.push(record);
+        save(KEYS.inbox,stored);
+
+        if(admin) inbox = stored;
+
+        $("petitionForm").reset();
+
+        notify(
+            "submitMessage",
+            "Đã lưu kiến nghị thử nghiệm. Mã tiếp nhận: "+code+
+            ". Dữ liệu chưa được gửi đến cơ quan."
+        );
+
+        refreshAll();
+
+    } catch(error) {
+        notify("submitMessage","Không lưu được kiến nghị: "+error.message);
+    }
+
+}
+
+/* =====================================================
+   07. HỢP NHẤT DỮ LIỆU VÀ CHỐNG TRÙNG MÃ
+===================================================== */
+
+function publicProjection(r) {
+    return {
+        code:r.code,
+        year:r.year,
+        meeting:r.meeting,
+        title:r.title,
+        area:r.area,
+        field:r.field,
+        content:r.publicContent || "",
+        agency:r.agency,
+        answer:r.answer || "",
+        status:r.status,
+        document:r.document || "",
+        date:r.date || "",
+        follow:r.follow,
+        responded:r.responded,
+        origin:"Website"
+    };
+}
+
+function publicData() {
+
+    const map = new Map(
+        publicRecords.map(r=>[r.code,r])
+    );
+
+    // Chỉ đọc bản công khai đã được tách khỏi hộp thư riêng.
+    load("HDND_WEB_APPROVED_V9").forEach(r=>{
+        if(!excluded(r) && !map.has(r.code)) {
+            map.set(r.code,r);
+        }
+    });
+
+    return [...map.values()];
+
+}
+
+function adminData() {
+
+    if(!admin) return [];
+
+    const map = new Map(
+        inbox.map(r=>[r.code,r])
+    );
+
+    // Sổ Excel là nguồn chính khi mã đã được nhập vào sổ.
+    internalRecords.forEach(r=>map.set(r.code,r));
+
+    return [...map.values()];
+
+}
+
+function dashboardData() {
+    return admin ? adminData() : publicData();
+}
+
+/* =====================================================
+   08. TÍNH TOÁN CHỈ TIÊU DASHBOARD
+===================================================== */
+
+function calculate(records) {
+
+    const actual = records.filter(r=>!excluded(r));
+    const replied = actual.filter(hasReply);
+    const finished = actual.filter(completed);
+
+    return {
+
+        total:records.length,
+        actual:actual.length,
+        excluded:records.length-actual.length,
+
+        replied:replied.length,
+        pending:actual.length-replied.length,
+
+        completed:finished.length,
+        monitoring:actual.length-finished.length,
+
+        online:actual.filter(r=>r.origin==="Website").length,
+
+        repliedMonitoring:actual.filter(
+            r=>hasReply(r) && !completed(r)
+        ).length,
+
+        onTime:actual.filter(
+            r=>normalize(r.warning)==="phan hoi dung han"
+        ).length,
+
+        lateReply:actual.filter(
+            r=>normalize(r.warning)==="phan hoi qua han"
+        ).length,
+
+        overdue:actual.filter(
+            r=>!hasReply(r) &&
+            (
+                normalize(r.warning).includes("qua han") ||
+                normalize(r.progress).includes("qua han")
+            )
+        ).length,
+
+        near:actual.filter(
+            r=>!hasReply(r) &&
+            normalize(r.warning)==="sap den han"
+        ).length
+
+    };
+
+}
+
+function stat(label,n,color,sub="") {
+
+    return `<div class="stat" style="border-top-color:${color}">
+        <span>${esc(label)}</span>
+        <strong style="color:${color}">${esc(n)}</strong>
+        <small>${esc(sub)}</small>
+    </div>`;
+
+}
+
+function statsHTML(records,management=false) {
+
+    const s = calculate(records);
+
+    let html = "";
+
+    if(management) {
+        html += stat("Tổng số mã quản lý",s.total,"#123b63");
+        html += stat("Không thuộc đối tượng kiến nghị",s.excluded,"#64748b");
+    }
+
+    html += stat(
+        management ? "Kiến nghị thực tế" : "Kiến nghị công khai",
+        s.actual,"#2563eb"
+    );
+
+    html += stat(
+        "Đã có phản hồi",s.replied,"#059669",
+        percent(s.replied,s.actual)
+    );
+
+    html += stat("Chưa có phản hồi",s.pending,"#dc2626");
+
+    html += stat(
+        "Hoàn thành theo dõi",s.completed,"#059669",
+        percent(s.completed,s.actual)
+    );
+
+    html += stat("Cần tiếp tục giám sát",s.monitoring,"#d97706");
+
+    html += stat(
+        "Đã phản hồi nhưng còn theo dõi",
+        s.repliedMonitoring,"#7c3aed"
+    );
+
+    if(management) {
+
+        html += stat("Phản hồi đúng hạn",s.onTime,"#059669");
+        html += stat("Phản hồi quá hạn",s.lateReply,"#dc2626");
+        html += stat("Quá hạn chưa phản hồi",s.overdue,"#dc2626");
+        html += stat("Sắp đến hạn",s.near,"#d97706");
+        html += stat("Kiến nghị qua website chưa nhập sổ",s.online,"#0891b2");
+
+    }
+
+    return html;
+
+}
+
+/* =====================================================
+   09. BIỂU ĐỒ TỰ ĐỘNG
+===================================================== */
+
+function groupCount(records,key) {
+
+    const map = new Map();
+
+    records.forEach(r=>{
+        const label = r[key] || "Chưa xác định";
+        map.set(label,(map.get(label)||0)+1);
+    });
+
+    return [...map.entries()].sort((a,b)=>b[1]-a[1]);
+
+}
+
+function addChart(title,entries,type="bar") {
+
+    const data = entries.filter(x=>x[1]>0);
+
+    // Không hiển thị biểu đồ chỉ có một nhóm dữ liệu.
+    if(data.length<=1) return;
+
+    const panel = document.createElement("div");
+    panel.className = "panel";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    panel.appendChild(heading);
+
+    $("dashboardCharts").appendChild(panel);
+
+    if(!window.Chart) {
+
+        panel.insertAdjacentHTML("beforeend",
+            table(["Nội dung","Số lượng"],
+                data.map(r=>[esc(r[0]),esc(r[1])])
+            )
+        );
+
+        return;
+
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "chart-box";
+
+    if(type==="bar") {
+        wrapper.style.height = Math.max(280,data.length*30)+"px";
+    }
+
+    const canvas = document.createElement("canvas");
+
+    wrapper.appendChild(canvas);
+    panel.appendChild(wrapper);
+
+    const chart = new Chart(canvas,{
+
+        type:type,
+
+        data:{
+            labels:data.map(x=>x[0]),
+            datasets:[{
+                label:"Số kiến nghị",
+                data:data.map(x=>x[1]),
+                backgroundColor:data.map((_,i)=>COLORS[i%COLORS.length]),
+                borderWidth:0,
+                borderRadius:type==="bar" ? 5 : 0
+            }]
+        },
+
+        options:{
+            responsive:true,
+            maintainAspectRatio:false,
+            indexAxis:type==="bar" ? "y" : "x",
+            plugins:{
+                legend:{
+                    display:type!=="bar",
+                    position:"bottom"
+                }
+            },
+            ...(type==="bar" ? {
+                scales:{
+                    x:{
+                        beginAtZero:true,
+                        ticks:{precision:0}
+                    }
+                }
+            } : {})
+        }
+
+    });
+
+    charts.push(chart);
+
+}
+
+function summaryRows(records,key) {
+
+    const groups = new Map();
+
+    records.forEach(r=>{
+
+        if(excluded(r)) return;
+
+        const label = r[key] || "Chưa xác định";
+
+        if(!groups.has(label)) groups.set(label,[]);
+
+        groups.get(label).push(r);
+
+    });
+
+    return [...groups.entries()].map(([label,list])=>{
+
+        const s = calculate(list);
+
+        return [
+            label,
+            s.actual,
+            s.replied,
+            s.pending,
+            s.completed,
+            s.monitoring,
+            percent(s.replied,s.actual)
+        ];
+
+    }).sort((a,b)=>b[1]-a[1]);
+
+}
+
+const SUMMARY_HEADERS = [
+    "Nội dung",
+    "Tổng số",
+    "Đã phản hồi",
+    "Chưa phản hồi",
+    "Hoàn thành theo dõi",
+    "Cần tiếp tục giám sát",
+    "Tỷ lệ phản hồi"
+];
+
+function renderSummary(id,records,key) {
+
+    $(id).innerHTML = table(
+        SUMMARY_HEADERS,
+        summaryRows(records,key).map(r=>r.map(esc))
+    );
+
+}
+
+function renderDashboard() {
+
+    const records = dashboardData();
+    const actual = records.filter(r=>!excluded(r));
+    const s = calculate(records);
+
+    $("dashboardScope").textContent = admin
+        ? "Phạm vi quản trị: sổ Excel và kiến nghị trực tuyến, không trùng mã."
+        : "Phạm vi công khai: chỉ thống kê kiến nghị đã được duyệt.";
+
+    $("dashboardStats").innerHTML = statsHTML(records,admin);
+
+    charts.forEach(chart=>chart.destroy());
+    charts = [];
+
+    $("dashboardCharts").innerHTML = "";
+
+    addChart("Tình hình phản hồi kiến nghị",[
+        ["Đã phản hồi",s.replied],
+        ["Chưa phản hồi",s.pending]
+    ],"doughnut");
+
+    addChart("Kết quả theo dõi, giám sát",[
+        ["Hoàn thành theo dõi",s.completed],
+        ["Cần tiếp tục giám sát",s.monitoring]
+    ],"doughnut");
+
+    addChart(
+        "Mức độ kết quả giải quyết",
+        groupCount(actual,"status")
+    );
+
+    addChart(
+        "Kiến nghị theo lĩnh vực",
+        groupCount(actual,"field")
+    );
+
+    addChart(
+        "Kiến nghị theo đơn vị tham mưu giải quyết",
+        groupCount(actual,"agency")
+    );
+
+    addChart(
+        "Kiến nghị theo đợt tiếp xúc cử tri",
+        groupCount(actual,"meeting")
+    );
+
+    addChart(
+        "Kiến nghị theo địa bàn, tổ dân phố",
+        groupCount(actual,"area")
+    );
+
+    if(admin) {
+
+        addChart("Tiến độ phản hồi",[
+            ["Phản hồi đúng hạn",s.onTime],
+            ["Phản hồi quá hạn",s.lateReply],
+            ["Quá hạn chưa phản hồi",s.overdue],
+            ["Sắp đến hạn",s.near]
+        ]);
+
+        addChart(
+            "Nguồn tiếp nhận kiến nghị",
+            groupCount(actual,"source")
+        );
+
+    }
+
+    renderSummary("fieldSummary",actual,"field");
+    renderSummary("agencySummary",actual,"agency");
+    renderSummary("meetingSummary",actual,"meeting");
+    renderSummary("areaSummary",actual,"area");
+
+}
+
+/* =====================================================
+   10. TRA CỨU VÀ CÔNG KHAI
+===================================================== */
+
+function petitionTable(records) {
+
+    return table(
+        [
+            "Mã kiến nghị",
+            "Nội dung kiến nghị",
+            "Lĩnh vực",
+            "Địa bàn",
+            "Đơn vị tham mưu",
+            "Kết quả",
+            "Chi tiết"
+        ],
+
+        records.map(r=>[
+            esc(r.code),
+            esc(r.content || r.title),
+            esc(r.field),
+            esc(r.area),
+            esc(r.agency),
+            `<span class="badge">${esc(r.status)}</span>`,
+            `<button class="light" data-code="${esc(r.code)}"
+                onclick="showDetail(this.dataset.code)">Xem</button>`
+        ])
+    );
+
+}
+
+function renderHome() {
+
+    const records = publicData();
+
+    $("homeStats").innerHTML = statsHTML(records);
+
+    $("recentTable").innerHTML = petitionTable(
+        records.slice(-5).reverse()
+    );
+
+}
+
+function renderFilters() {
+
+    const records = publicData();
+
+    options("fieldFilter",records.map(r=>r.field),"Tất cả lĩnh vực");
+    options("areaFilter",records.map(r=>r.area),"Tất cả địa bàn");
+    options("statusFilter",records.map(r=>r.status),"Tất cả kết quả");
+    options("yearFilter",records.map(r=>r.year),"Tất cả các năm");
+    options("meetingFilter",records.map(r=>r.meeting),"Tất cả các đợt");
+    options("agencyFilter",records.map(r=>r.agency),"Tất cả đơn vị");
+
+    options("citizenField",[
+        ...records.map(r=>r.field),
+        ...DEFAULT_FIELDS
+    ],"Chọn lĩnh vực");
+
+    options("citizenArea",[
+        ...records.map(r=>r.area),
+        ...Array.from({length:21},(_,i)=>"Tổ dân phố "+(i+1)),
+        "Khác"
+    ],"Chọn tổ dân phố");
+
+}
+
+function renderLookup() {
+
+    const q = normalize(value("keyword"));
+
+    const records = publicData().filter(r=>{
+
+        const text = normalize([
+            r.code,r.title,r.content,r.answer,
+            r.field,r.area,r.agency,r.document
+        ].join(" "));
+
+        return (!q || text.includes(q)) &&
+            (!value("fieldFilter") || r.field===value("fieldFilter")) &&
+            (!value("areaFilter") || r.area===value("areaFilter")) &&
+            (!value("statusFilter") || r.status===value("statusFilter")) &&
+            (!value("yearFilter") || r.year===value("yearFilter")) &&
+            (!value("meetingFilter") || r.meeting===value("meetingFilter")) &&
+            (!value("agencyFilter") || r.agency===value("agencyFilter"));
+
+    });
+
+    $("resultCount").textContent =
+        `Tìm thấy ${records.length} kiến nghị`;
+
+    $("lookupTable").innerHTML = petitionTable(records);
+
+}
+
+function clearFilters() {
+
+    [
+        "keyword","fieldFilter","areaFilter","statusFilter",
+        "yearFilter","meetingFilter","agencyFilter"
+    ].forEach(id=>$(id).value="");
+
+    renderLookup();
+
+}
+
+function showDetail(code) {
+
+    const r = publicData().find(x=>x.code===code);
+
+    if(!r) return;
+
+    const items = [
+        ["Mã kiến nghị",r.code],
+        ["Năm",r.year],
+        ["Đợt tiếp xúc cử tri",r.meeting],
+        ["Lĩnh vực",r.field],
+        ["Địa bàn",r.area],
+        ["Nội dung kiến nghị",r.content],
+        ["Đơn vị tham mưu giải quyết",r.agency],
+        ["Nội dung phản hồi",r.answer],
+        ["Mức độ kết quả",r.status],
+        ["Số hiệu văn bản",r.document],
+        ["Ngày phản hồi",r.date],
+        ["Tiếp tục theo dõi",r.follow]
+    ];
+
+    $("detailContent").innerHTML = items.map(([k,v])=>
+        `<div class="detail"><strong>${esc(k)}</strong><br>
+            ${esc(v || "Chưa cập nhật")}
+        </div>`
+    ).join("");
+
+    $("detailDialog").showModal();
+
+}
+
+/* =====================================================
+   11. QUẢN TRỊ KIẾN NGHỊ TRỰC TUYẾN
+===================================================== */
+
+function renderAdmin() {
+
+    if(!requireAdmin()) return;
+
+    inbox = load(KEYS.inbox);
+
+    $("adminStats").innerHTML = statsHTML(adminData(),true);
+
+    $("inboxTable").innerHTML = table(
+        [
+            "Mã kiến nghị",
+            "Ngày tiếp nhận",
+            "Người gửi",
+            "Lĩnh vực",
+            "Nội dung",
+            "Trạng thái",
+            "Xử lý"
+        ],
+        inbox.map(r=>[
+            esc(r.code),
+            esc(r.received),
+            esc(r.name),
+            esc(r.field),
+            esc(r.content),
+            esc(r.status),
+            `<button class="btn" data-code="${esc(r.code)}"
+                onclick="openProcess(this.dataset.code)">Xử lý</button>`
+        ])
+    );
+
+    $("adminPublicTable").innerHTML = petitionTable(publicData());
+
+}
+
+function openProcess(code) {
+
+    if(!requireAdmin()) return;
+
+    const r = inbox.find(x=>x.code===code);
+    if(!r) return;
+
+    $("processCode").value = code;
+
+    $("privateDetail").innerHTML =
+        `<div class="detail">
+            <strong>${esc(r.name)}</strong><br>
+            Điện thoại: ${esc(r.phone)}<br>
+            Email: ${esc(r.email)}<br>
+            Nội dung: ${esc(r.content)}
+        </div>`;
+
+    $("processField").value = r.field || "";
+    $("processAgency").value = r.agency || "";
+
+    $("agencyOptions").innerHTML = unique([
+        ...DEFAULT_AGENCIES,
+        ...internalRecords.map(x=>x.agency)
+    ]).map(x=>`<option value="${esc(x)}"></option>`).join("");
+
+    options("processStatus",STATUS_LIST);
+
+    $("processStatus").value = r.status;
+    $("processContent").value = r.publicContent || "";
+    $("processAnswer").value = r.answer || "";
+    $("processDocument").value = r.document || "";
+    $("processDate").value = dateISO(r.date);
+    $("processFollow").value = r.follow || "Có";
+    $("processPublic").value = r.approved ? "Có" : "Không";
+
+    $("processMessage").innerHTML = "";
+
+    $("processDialog").showModal();
+
+}
+
+function saveProcess(event) {
+
+    event.preventDefault();
+
+    if(!requireAdmin()) return;
+
+    const r = inbox.find(x=>x.code===value("processCode"));
+    if(!r) return;
+
+    const approve = value("processPublic")==="Có";
+
+    if(approve && !value("processContent")) {
+        notify("processMessage","Phải biên tập nội dung công khai trước khi duyệt.");
+        return;
+    }
+
+    if(approve && !confirm(
+        "Xác nhận nội dung công khai đã được rà soát, loại bỏ thông tin cá nhân?"
+    )) return;
+
+    r.field = value("processField");
+    r.agency = value("processAgency") || "Chưa phân công";
+    r.status = value("processStatus");
+    r.publicContent = value("processContent");
+    r.answer = value("processAnswer");
+    r.document = value("processDocument");
+    r.date = dateText(value("processDate"));
+    r.follow = value("processFollow");
+    r.responded = Boolean(r.date);
+    r.approved = approve && !excluded(r);
+
+    const published = load("HDND_WEB_APPROVED_V9")
+        .filter(x=>x.code!==r.code);
+
+    if(r.approved) published.push(publicProjection(r));
+
+    try {
+
+        save(KEYS.inbox,inbox);
+        save("HDND_WEB_APPROVED_V9",published);
+
+        $("processDialog").close();
+
+        refreshAll();
+
+    } catch(error) {
+        notify("processMessage","Lỗi lưu dữ liệu: "+error.message);
+    }
+
+}
+
+/* =====================================================
+   12. XUẤT FILE EXCEL THEO MẪU
+===================================================== */
+
+const INTAKE_HEADERS = [
+    "Mã kiến nghị",
+    "Ngày tiếp nhận",
+    "Nguồn tiếp nhận",
+    "Đợt tiếp xúc cử tri",
+    "Họ và tên",
+    "Thông tin liên hệ",
+    "Tổ dân phố",
+    "Địa điểm",
+    "Lĩnh vực",
+    "Nội dung kiến nghị",
+    "Tài liệu nguồn",
+    "Số ý kiến cùng nội dung",
+    "Cơ quan có thẩm quyền",
+    "Phân loại thẩm quyền",
+    "Người tiếp nhận"
+];
+
+const PUBLIC_HEADERS = [
+    "Mã kiến nghị",
+    "Năm",
+    "Đợt tiếp xúc cử tri",
+    "Tiêu đề",
+    "Địa bàn / Tổ dân phố",
+    "Lĩnh vực",
+    "Nội dung kiến nghị",
+    "Đơn vị tham mưu giải quyết",
+    "Nội dung trả lời",
+    "Trạng thái",
+    "Số hiệu văn bản",
+    "Ngày trả lời"
+];
+
+function checkExport() {
+
+    if(!requireAdmin()) return false;
+
+    if(!window.XLSX) {
+        alert("Không tải được thư viện Excel. Kiểm tra Internet.");
+        return false;
+    }
+
+    return true;
+
+}
+
+function appendSheet(wb,name,rows,widths) {
+
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+
+    if(widths) {
+        ws["!cols"] = widths.map(w=>({wch:w}));
+    }
+
+    XLSX.utils.book_append_sheet(wb,ws,name);
+
+}
+
+function intakeRows(records) {
+
+    return [
+
+        ["HỘI ĐỒNG NHÂN DÂN PHƯỜNG 1 BẢO LỘC"],
+        ["DANH SÁCH TIẾP NHẬN KIẾN NGHỊ CỬ TRI QUA WEBSITE"],
+        ["Dữ liệu phục vụ rà soát, bổ sung vào sổ quản lý"],
+
+        INTAKE_HEADERS,
+
+        ...records.map(r=>[
+            r.code,
+            r.received,
+            "Website",
+            "Tiếp nhận trực tuyến",
+            r.name,
+            [r.phone,r.email].filter(Boolean).join(" / "),
+            r.area,
+            r.address,
+            r.field,
+            r.content,
+            "Website HĐND",
+            1,
+            "",
+            "Chờ xác định",
+            ""
+        ])
+
+    ];
+
+}
+
+function publicRows(records) {
+
+    return [
+        PUBLIC_HEADERS,
+        ...records.map(r=>[
+            r.code,r.year,r.meeting,r.title,r.area,r.field,
+            r.content,r.agency,r.answer,r.status,r.document,r.date
+        ])
+    ];
+
+}
+
+function exportInbox() {
+
+    if(!checkExport()) return;
+
+    const wb = XLSX.utils.book_new();
+
+    appendSheet(
+        wb,
+        "01_TIEP_NHAN",
+        intakeRows(load(KEYS.inbox)),
+        [28,16,20,25,25,35,20,40,25,80,25,15,25,25,25]
+    );
+
+    XLSX.writeFile(wb,"Kien_nghi_cu_tri_truc_tuyen.xlsx");
+
+}
+
+function exportPublic() {
+
+    if(!checkExport()) return;
+
+    const wb = XLSX.utils.book_new();
+
+    appendSheet(
+        wb,
+        "09_DU_LIEU_WEB",
+        publicRows(publicData()),
+        [28,12,25,35,22,25,80,40,80,35,30,16]
+    );
+
+    XLSX.writeFile(wb,"Du_lieu_kien_nghi_cong_khai.xlsx");
+
+}
+
+function downloadTemplate() {
+
+    if(!checkExport()) return;
+
+    const wb = XLSX.utils.book_new();
+
+    appendSheet(
+        wb,
+        "01_TIEP_NHAN",
+        intakeRows([]),
+        [28,16,20,25,25,35,20,40,25,80,25,15,25,25,25]
+    );
+
+    appendSheet(
+        wb,
+        "09_DU_LIEU_WEB",
+        [PUBLIC_HEADERS],
+        [28,12,25,35,22,25,80,40,80,35,30,16]
+    );
+
+    XLSX.writeFile(wb,"Mau_tong_hop_kien_nghi.xlsx");
+
+}
+
+function exportSummary() {
+
+    if(!checkExport()) return;
+
+    const records = adminData();
+    const s = calculate(records);
+
+    const wb = XLSX.utils.book_new();
+
+    appendSheet(wb,"06_DASHBOARD",[
+
+        ["HỘI ĐỒNG NHÂN DÂN PHƯỜNG 1 BẢO LỘC"],
+        ["TỔNG HỢP KẾT QUẢ GIẢI QUYẾT KIẾN NGHỊ CỬ TRI"],
+        ["Ngày xuất",new Date().toLocaleDateString("vi-VN")],
+        [],
+        ["Chỉ tiêu","Kết quả"],
+        ["Tổng số mã quản lý",s.total],
+        ["Kiến nghị thực tế",s.actual],
+        ["Không thuộc đối tượng kiến nghị",s.excluded],
+        ["Đã có phản hồi",s.replied],
+        ["Chưa có phản hồi",s.pending],
+        ["Hoàn thành theo dõi",s.completed],
+        ["Cần tiếp tục giám sát",s.monitoring],
+        ["Đã phản hồi nhưng còn theo dõi",s.repliedMonitoring],
+        ["Phản hồi đúng hạn",s.onTime],
+        ["Phản hồi quá hạn",s.lateReply],
+        ["Quá hạn chưa phản hồi",s.overdue],
+        ["Sắp đến hạn",s.near],
+        ["Kiến nghị qua website chưa nhập sổ",s.online],
+        ["Tỷ lệ phản hồi",percent(s.replied,s.actual)],
+        ["Tỷ lệ hoàn thành theo dõi",percent(s.completed,s.actual)]
+
+    ],[55,22]);
+
+    appendSheet(
+        wb,"THEO_LINH_VUC",
+        [SUMMARY_HEADERS,...summaryRows(records,"field")],
+        [45,15,15,15,25,25,20]
+    );
+
+    appendSheet(
+        wb,"THEO_DON_VI_THAM_MUU",
+        [SUMMARY_HEADERS,...summaryRows(records,"agency")],
+        [50,15,15,15,25,25,20]
+    );
+
+    appendSheet(
+        wb,"THEO_DOT_TXCT",
+        [SUMMARY_HEADERS,...summaryRows(records,"meeting")],
+        [40,15,15,15,25,25,20]
+    );
+
+    appendSheet(
+        wb,"THEO_TO_DAN_PHO",
+        [SUMMARY_HEADERS,...summaryRows(records,"area")],
+        [30,15,15,15,25,25,20]
+    );
+
+    appendSheet(
+        wb,"KET_QUA_GIAI_QUYET",
+        [
+            ["Mức độ kết quả","Số lượng"],
+            ...groupCount(records,"status")
+        ],
+        [55,15]
+    );
+
+    appendSheet(
+        wb,"04_THEO_DOI_TONG_HOP",
+        [
+            [
+                "Mã kiến nghị",
+                "Ngày tiếp nhận",
+                "Nguồn",
+                "Đợt tiếp xúc",
+                "Địa bàn",
+                "Lĩnh vực",
+                "Đơn vị tham mưu",
+                "Nội dung kiến nghị",
+                "Nội dung phản hồi",
+                "Mức độ kết quả",
+                "Văn bản phản hồi",
+                "Ngày phản hồi",
+                "Cảnh báo tiến độ",
+                "Tiếp tục theo dõi"
+            ],
+            ...records.map(r=>[
+                r.code,r.received,r.source,r.meeting,
+                r.area,r.field,r.agency,r.content,r.answer,
+                r.status,r.document,r.date,r.warning,r.follow
+            ])
+        ],
+        [28,16,22,25,22,25,40,80,80,35,30,16,25,20]
+    );
+
+    appendSheet(
+        wb,"01_TIEP_NHAN_WEB",
+        intakeRows(load(KEYS.inbox)),
+        [28,16,20,25,25,35,20,40,25,80,25,15,25,25,25]
+    );
+
+    appendSheet(
+        wb,"09_DU_LIEU_WEB",
+        publicRows(publicData()),
+        [28,12,25,35,22,25,80,40,80,35,30,16]
+    );
+
+    XLSX.writeFile(wb,"Bao_cao_tong_hop_kien_nghi_cu_tri.xlsx");
+
+}
+
+/* =====================================================
+   13. KHỞI TẠO VÀ CẬP NHẬT
+===================================================== */
+
+function refreshAll() {
+
+    renderFilters();
+    renderHome();
+    renderLookup();
+
+    if(admin) renderAdmin();
+
+    if($("dashboard").classList.contains("active")) {
+        renderDashboard();
+    }
+
+}
+
+function init() {
+
+    publicRecords = load(KEYS.public);
+
+    updateAccount();
+    refreshAll();
+
+    if(!window.XLSX) {
+        notify(
+            "systemNotice",
+            "Chưa tải được thư viện Excel. Kiểm tra kết nối Internet."
+        );
+    }
+
+}
+
+document.addEventListener("DOMContentLoaded",init);
+
+</script>
+
+</body>
+</html>
